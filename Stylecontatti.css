@@ -1,0 +1,226 @@
+@font-face {
+  font-family: "HelveticaDisplay";
+  src: url("../Font/Helvetica_Display_regular.woff") format("woff"),
+       url("../Font/Helvetica_Display_regular2.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HelveticaDisplay";
+  src: url("../Font/Helvetica_Display.woff") format("woff"),
+       url("../Font/Helvetica_Display2.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+}
+html,body {
+    height: 100vh;
+    cursor: none;
+    background-color: #000000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  background: transparent;   /* WebKit */
+}
+/* Nasconde il puntatore nativo anche su elementi interattivi (es. link e bottoni) */
+a, a:link, a:visited, a:hover, a:active,
+button, input, textarea, select, label {
+    cursor: none !important;
+}
+
+/* Cursore personalizzato */
+.cursor {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: difference; /* 🔹 Inversione automatica del colore */
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease-out;
+    opacity: 0;
+    z-index: 9999;
+}
+
+strong{
+    font-family: "roboto", sans-serif;
+    font-weight: 600;
+}
+
+.Nav_text {
+    font-family: "Helvetica Now Display";
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.5;                           /* 🔹 Opacità iniziale */
+    transition: opacity 0.3s ease, 
+                transform 0.3s ease;        /* 🔹 Aggiunta transizione per il movimento */
+    transform: scale(1);                    /* 🔹 Stato base */
+}
+
+.Nav_text:hover {
+    opacity: 1;                             /* 🔹 Opacità completa */
+    transform: scale(1.25);                 /* 🔹 Leggero ingrandimento */
+     filter: brightness(1.2);
+}
+
+
+#Actual_page {
+    opacity: 1;                       /* 🔹 Opacità al passaggio del mouse */
+    filter: brightness(1.2);
+}
+
+.Navigation{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #000000;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: auto;
+    height: 100px;
+    padding-left: 54px;
+    padding-right: 54px;
+}
+.Nav_link {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 84px;
+}
+.Nav_text {
+    font-family: "Helvetica Now Display", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 21px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.Insta{
+    height: 44px;
+    width: 42.620323181152344px;
+    background: url(insta.svg) no-repeat center;
+    background-size: contain;
+    filter: invert(100%) brightness(200%);
+}
+.Gmail{
+    height: 44px;
+    width: 42.620323181152344px;
+    background: url(gmail.svg) no-repeat center;
+    background-size: contain;
+    filter: invert(100%) brightness(200%);
+}
+.father_insta{
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+}
+.father_gmail{
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 24px;
+}
+.Social{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    height: fit-content;
+    gap: 8px;
+}
+
+.info{
+    font-family: "roboto", sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.Paragraph{
+    width: 660px;
+    font-family: "roboto", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0%;
+    color: #ffffff;
+}
+.container_contact{
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+   
+    margin-left: 54px;
+    margin-right: 54px;
+    margin-bottom: 100px;
+}
+.Tittle{
+    width: 576.343017578125px;
+    margin: 0;
+    font-family: "Helvetica Now Display";
+    font-weight: 700;
+    font-size: 88px;
+    color: #ffffff;
+    line-height: 97px;
+    letter-spacing: 2.2%;
+}
+.contatta{
+    border: none;
+    background: none;
+    font-family: "roboto", sans-serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: #ffffff;
+    text-decoration-line: underline;
+    padding: 0 ;
+}
+.linkedin{
+    height: 44px;
+    width: 42.620323181152344px;
+    background: url(linkedin-svgrepo-com.svg) no-repeat center;
+    background-size: contain;
+    filter: invert(100%) brightness(200%);
+}
+
+/* TENDINA DI TRANSIZIONE */
+.page-shutter {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transform: translateY(-100%);
+  /* durata più lunga per la risalita (ascesa) */
+  transition: transform 1.20s cubic-bezier(.2,.9,.3,1), opacity 0.4s linear;
+}
+.page-shutter.down { 
+  transform: translateY(0%); 
+  /* transizione più rapida in discesa */
+  transition: transform 0.45s cubic-bezier(.2,.9,.3,1), opacity 0.15s linear;
+}
+.page-shutter.reveal { transform: translateY(-100%); }
